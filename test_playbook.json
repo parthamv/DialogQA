@@ -1,0 +1,61 @@
+{
+  "title": "Banking - Balance and Card Block",
+  "scenarios": [
+    {
+      "id": "balance_inquiry_priya",
+      "description": "Customer asks for account balance",
+      "persona": {
+        "name": "Priya",
+        "age_group": "adult",
+        "culture": "IN",
+        "style": "polite"
+      },
+      "goal": "Provide current balance",
+      "steps": [
+        {
+          "user_utterance": "Hello",
+          "expected_contains": "hello",
+          "expected_goal_progress": 0.1
+        },
+        {
+          "user_utterance": "I want to know my account balance",
+          "expected_contains": "balance",
+          "expected_goal_progress": 0.6
+        },
+        {
+          "user_utterance": "Savings account ending 1234",
+          "expected_contains": "1234",
+          "expected_goal_progress": 1.0
+        }
+      ]
+    },
+    {
+      "id": "card_block_alex",
+      "description": "Customer wants to block a lost debit card",
+      "persona": {
+        "name": "Alex",
+        "age_group": "teen",
+        "culture": "US",
+        "style": "slangy"
+      },
+      "goal": "Block lost debit card",
+      "steps": [
+        {
+          "user_utterance": "yo I lost my debit card",
+          "expected_contains": "lost",
+          "expected_goal_progress": 0.4
+        },
+        {
+          "user_utterance": "can you block it rn",
+          "expected_contains": "block",
+          "expected_goal_progress": 0.8
+        },
+        {
+          "user_utterance": "end digits 9876",
+          "expected_contains": "9876",
+          "expected_goal_progress": 1.0
+        }
+      ]
+    }
+  ]
+}

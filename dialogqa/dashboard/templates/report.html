@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Synth DiLog QA - {{ name }}</title>
+  <style>
+    body{font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif; padding:24px;}
+    table{border-collapse:collapse;width:100%;}
+    th,td{border:1px solid #ddd;padding:8px;vertical-align: top;}
+    th{background:#f7f7f7;text-align:left;}
+    code{background:#f5f5f5;padding:2px 4px;border-radius:4px;}
+    .ok{color: #0a7a0a;}
+    .bad{color: #b00020;}
+    ul.inline{list-style:none;padding:0;margin:0}
+    ul.inline li{display:inline;margin-right:12px}
+  </style>
+</head>
+<body>
+  <a href="/">← Back</a>
+  <h1>{{ name }}</h1>
+  {% set summary = report.summary %}
+  <p>
+    <strong>Total:</strong> {{ summary.total }} ·
+    <strong>Achieved:</strong> {{ summary.achieved }} ·
+    <strong>Avg Score:</strong> {{ summary.avg_score }}
+  </p>
+
+  <h2>Scenarios</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Persona</th><th>Goal Achieved</th><th>Score</th><th>DeepEval</th><th>Steps</th></tr>
+    </thead>
+    <tbody>
+      {% for r in report.details.results %}
+      <tr>
+        <td>{{ r.scenario_id }}</td>
+        <td>{{ r.persona_name or '' }}</td>
+        <td class="{{ 'ok' if r.goal_achieved else 'bad' }}">{{ 'Yes' if r.goal_achieved else 'No' }}</td>
+        <td>{{ '%.3f'|format(r.score) }}</td>
+        <td>
+          {% if r.deepeval_scores %}
+            <ul class="inline">
+              {% for k, v in r.deepeval_scores.items() %}
+                <li><strong>{{ k }}</strong>: {{ '%.3f'|format(v) }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}-{% endif %}
+        </td>
+        <td>
+          <ol>
+            {% for s in r.steps %}
+            <li>
+              <div><strong>User:</strong> <code>{{ s.user_utterance }}</code></div>
+              <div><strong>SUT:</strong> <code>{{ s.sut_response }}</code></div>
+              <div>contains_pass: {{ s.contains_pass if s.contains_pass is not none else '-' }} · progress: {{ '%.3f'|format(s.goal_progress) }}</div>
+            </li>
+            {% endfor %}
+          </ol>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html> 

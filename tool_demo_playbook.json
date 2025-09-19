@@ -1,0 +1,19 @@
+{
+  "title": "Tool Sequence Demo",
+  "scenarios": [
+    {
+      "id": "tool_seq_basic",
+      "persona": { "name": "Retail" },
+      "steps": [
+        {
+          "user_utterance": "Find the best savings rate.",
+          "expected_tools_sequence": ["search", "db.query"]
+        },
+        {
+          "user_utterance": "Fetch the product brochure.",
+          "expected_tools_sequence": ["web.fetch"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dialogqa"
+version = "0.0.1"
+description = "Synth DiLog QA evaluation framework"
+authors = [{name = "NextLab"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+dynamic = ["dependencies"]
+
+[project.scripts]
+dialogqa = "dialogqa.cli:app" 

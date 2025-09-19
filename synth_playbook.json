@@ -1,0 +1,40 @@
+{
+  "title": "Synth Demo (Short)",
+  "scenarios": [
+    {
+      "id": "balance_inquiry",
+      "persona": { "name": "Retail" },
+      "steps": [
+        { "user_utterance": "Check my account balance." },
+        { "user_utterance": "Show last 3 transactions." }
+      ]
+    },
+    {
+      "id": "balance_inquiry_para1",
+      "persona": { "name": "Retail" },
+      "steps": [
+        { "user_utterance": "Find my current account balance." },
+        { "user_utterance": "List the previous three transactions." }
+      ]
+    },
+    {
+      "id": "balance_inquiry_style_polite",
+      "persona": { "name": "Retail", "style": "polite" },
+      "steps": [
+        { "user_utterance": "Please check my account balance." },
+        { "user_utterance": "Please show the last three transactions." }
+      ]
+    },
+    {
+      "id": "balance_inquiry_loc_en-GB",
+      "persona": { "name": "Retail" },
+      "steps": [
+        { "user_utterance": "Check my account balance, please." },
+        { "user_utterance": "Show last 3 transactions in my statement." }
+      ]
+    }
+  ],
+  "metadata": {
+    "synth": { "paraphrase_k": 1, "styles": ["polite"], "locales": ["en-GB"] }
+  }
+}
